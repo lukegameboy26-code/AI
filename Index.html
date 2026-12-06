@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ULTIMATE AI</title>
+<style>
+body {
+  background: #080b16;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 15px;
+}
+h1 { color: #00eaff; }
+#chat {
+  height: 60vh;
+  overflow-y: auto;
+  background: #111827;
+  border-radius: 15px;
+  padding: 12px;
+  text-align: left;
+}
+input {
+  width: 68%;
+  padding: 12px;
+  border-radius: 10px;
+}
+button {
+  padding: 12px;
+  background: #00d9ff;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+.message { margin: 12px 0; }
+</style>
+</head>
+<body>
+
+<h1>🤖 ULTIMATE AI</h1>
+<p>Online + Offline Assistant</p>
+
+<div id="chat">
+  <div class="message">
+    <b>AI:</b> Hello! I'm ULTIMATE AI.
+  </div>
+</div>
+
+<br>
+
+<input id="input" placeholder="Ask me anything...">
+<button onclick="send()">SEND</button>
+
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+function reply(message) {
+  let text = message.toLowerCase();
+
+  if (text.includes("hello") || text.includes("hi"))
+    return "Hello! How can I help you?";
+
+  if (text.includes("your name"))
+    return "I'm ULTIMATE AI!";
+
+  if (text.includes("math"))
+    return "I can help with basic mathematics!";
+
+  if (text.includes("game"))
+    return "Game AI mode activated!";
+
+  if (text.includes("who are you"))
+    return "I'm your personal AI assistant.";
+
+  return "I'm currently in offline mode. Connect online AI to unlock advanced answers!";
+}
+
+function send() {
+  let message = input.value.trim();
+  if (!message) return;
+
+  chat.innerHTML +=
+    `<div class="message"><b>You:</b> ${escapeHTML(message)}</div>`;
+
+  const answer = reply(message);
+
+  chat.innerHTML +=
+    `<div class="message"><b>AI:</b> ${escapeHTML(answer)}</div>`;
+
+  input.value = "";
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function escapeHTML(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[c]);
+}
+
+input.addEventListener("keydown", e => {
+  if (e.key === "Enter") send();
+});
+</script>
+
+</body>
+</html>
