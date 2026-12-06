@@ -1,1 +1,84 @@
 
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 18px;
+  min-height: 100vh;
+  background: #080b16;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 100%;
+  max-width: 720px;
+}
+
+h1 {
+  color: #00eaff;
+  text-align: center;
+}
+
+.subtitle {
+  color: #aab5ce;
+  text-align: center;
+}
+
+#chat {
+  height: 62vh;
+  min-height: 300px;
+  overflow-y: auto;
+  background: #111827;
+  border: 1px solid #26334c;
+  border-radius: 15px;
+  padding: 14px;
+}
+
+.message {
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.user {
+  color: #8cecff;
+}
+
+.ai {
+  color: white;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #35435e;
+  border-radius: 10px;
+  background: #0f172a;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background: #00d9ff;
+  color: #06111b;
+  font-weight: bold;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
